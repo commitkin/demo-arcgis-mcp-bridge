@@ -1,0 +1,31 @@
+name: Historical pytest controls
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arm: Original parent
+            revision: ae777851d8b324de5eb3d0e860c28b219ce3fcd8
+          - arm: Candidate
+            revision: 472b4de93d83c118e0d089a34918fd1210d9ebc8
+          - arm: Candidate retry
+            revision: 472b4de93d83c118e0d089a34918fd1210d9ebc8
+          - arm: Merged revert
+            revision: 5e380e409d39bbafb66ad2dcef54ca5b4bdf9ff1
+    name: ${{ matrix.arm }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run the historical Linux suite
+        env:
+          REVISION: ${{ matrix.revision }}
+        run: |
+          docker run --rm -v "$PWD:/consumer:ro" \
+            python:3.12.16-slim-bookworm@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d \
+            sh -ec 'cp -a /consumer /tmp/app && cd /tmp/app && rm -rf .git && bash demo/replay.sh "$1"' control "$REVISION"
