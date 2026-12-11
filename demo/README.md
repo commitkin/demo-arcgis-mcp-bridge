@@ -9,3 +9,5 @@ The replay uses the same command, original Python files, interpreter version and
 The producer comparison uses the first parent and actual merged change from [pytest #14969](https://github.com/pytest-dev/pytest/pull/14969). The separate control builds the merged [9.2.x revert](https://github.com/pytest-dev/pytest/pull/15403). Each build uses pytest’s original distribution name and packages its own source. The archives omit Git metadata, so their wheel versions use the shared local label `9.2.0.dev0+replay`. Git revisions and recorded wheel hashes identify the builds.
 
 The application and tests are by the arcgis-mcp-bridge contributors under Apache-2.0. pytest is by the pytest contributors under MIT. Commitkin maintains the replay workflow and evidence.
+
+For production discovery the manifest spells two Ruff Unicode settings with TOML escapes and uses an ASCII dash in its heading. The parsed TOML is identical to the original. All application and test Python files remain byte-identical.
