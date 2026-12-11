@@ -10,4 +10,6 @@ The producer comparison uses the first parent and actual merged change from [pyt
 
 The application and tests are by the arcgis-mcp-bridge contributors under Apache-2.0. pytest is by the pytest contributors under MIT. Commitkin maintains the replay workflow and evidence.
 
-For production discovery the manifest spells two Ruff Unicode settings with TOML escapes and uses an ASCII dash in its heading. The parsed TOML is identical to the original. All application and test Python files remain byte-identical.
+The [tested consumer revision](https://github.com/commitkin/demo-arcgis-mcp-bridge/tree/524a05e7fef27a9ac19f5f039908f7def157c3c1) uses the exact upstream `pyproject.toml`, including its UTF-8 comments and Ruff settings. The application source, tests and fixtures also match the historical Git blobs.
+
+The production App reported `regression / candidate_failed` on the introducing change. The original parent passed 128 tests. The candidate and its retry each recorded 121 passes and seven setup errors, using the same installed wheel. The merged revert passed all 128 tests in a separate control at the same consumer revision. [Production log](evidence/production-regression.log) · [Revert log](evidence/revert-control.log)
