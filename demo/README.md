@@ -10,4 +10,4 @@ The producer comparison uses the first parent and actual merged change from [pyt
 
 The application and tests are by the arcgis-mcp-bridge contributors under Apache-2.0. pytest is by the pytest contributors under MIT. Commitkin maintains the replay workflow and evidence.
 
-For production discovery the manifest spells two Ruff Unicode settings with TOML escapes and uses an ASCII dash in its heading. The parsed TOML is identical to the original. All application and test Python files remain byte-identical.
+The production run uses the exact upstream `pyproject.toml`, including its UTF-8 comments and Ruff settings. The application source, tests and fixtures also match the historical Git blobs.
