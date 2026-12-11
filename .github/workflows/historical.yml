@@ -1,4 +1,4 @@
-name: Historical pytest controls
+name: Historical pytest comparison and revert control
 on: workflow_dispatch
 permissions:
   contents: read
