@@ -28,7 +28,9 @@ jobs:
       COMMITKIN_PYTHON_SETUP: ""
       # GitHub source archives lack the SCM metadata used by pytest's build backend.
       COMMITKIN_PYTHON_BUILD_SETUP: >-
-        sed -i '/^\[tool.setuptools_scm\]$/a fallback_version = "9.2.0.dev0+replay"' pyproject.toml
+        sed -i '/^\[tool.setuptools_scm\]$/a fallback_version = "9.2.0.dev0+replay"' pyproject.toml &&
+        test ! -e setup.py &&
+        printf '%s\n' 'import os, setuptools' 'os.environ["SOURCE_DATE_EPOCH"] = "1788652800"' 'setuptools.setup()' > setup.py
       COMMITKIN_PHP_IMAGE: composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
       COMMITKIN_PHP_PREPARED: "false"
       COMMITKIN_PHP_POSTGRES: ""
@@ -49,7 +51,7 @@ jobs:
       COMMITKIN_RUBYGEMS_POSTGRES: ""
       COMMITKIN_RUBYGEMS_SETUP: ""
       COMMITKIN_RUBYGEMS_BUILD_SETUP: ""
-      COMMITKIN_BINARY_SHA256: 352a7d45fd2a507b512f8a2137b4b46d1e5b98df628061811d694d0b7891a2a0
+      COMMITKIN_BINARY_SHA256: dfabe0bb8e047bace9502256c53a85b44569145f65c52b1cec4f3a63148eeee9
     steps:
       - name: Run downstream tests
         shell: bash
